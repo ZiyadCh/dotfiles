@@ -10,6 +10,8 @@ declare -a CONFIGS=(
     "waybar"
     "kitty"
     "nvim"
+    "rofi"
+    "wlogout"
 )
 
 if [[ ! -d "$DOTFILES_DIR/hypr" ]]; then

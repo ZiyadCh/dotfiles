@@ -1,0 +1,101 @@
+configuration {
+    show-icons: true;
+    icon-theme: "Papirus";
+    font: "hurmit Nerd Font 18";
+    terminal: "rofi-sensible-terminal";
+    modi: "drun,run,window";
+    display-drun: "󰞷 ";
+    display-run: "Run";
+    display-window: "Windows";
+    drun-display-format: "{name}";
+}
+
+* {
+    bg:         #141218;
+    bg-alt:     #2a272e;
+    bg-surface: #211e24;
+    bg-hover:   #38313f;
+    fg:         #d0bcff;
+    fg-dim:     #9d99a5;
+    accent:     #4f6df5;
+    urgent:     #ff728f;
+
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    width:            800px;
+    background-color: @bg;
+    border:           6px;
+    border-color:     @accent;
+    border-radius:    16px;
+    padding:          0px;
+    children:         [ mainbox ];
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing:  0px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border:           0px 0px 2px 0px;
+    border-color:     @accent;
+    padding:          18px 22px;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+    padding:    0 14px 0 0;
+}
+
+entry {
+    placeholder:       "Search";
+    placeholder-color: @fg-dim;
+    text-color:        @fg;
+}
+
+listview {
+    lines:    10;
+    columns:  1;
+    spacing:  2px;
+    padding:  14px;
+}
+
+element {
+    padding:       12px 16px;
+    border-radius: 8px;
+}
+
+element normal.normal,
+element normal.active,
+element normal.urgent,
+element alternate.normal,
+element alternate.active,
+element alternate.urgent {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    background-color: @bg-hover;
+    text-color:       @accent;
+}
+
+element-icon {
+    size: 32px;
+}
+
+element-text {
+    vertical-align: 0.5;
+}
+
+scrollbar {
+    width:        0px;
+    handle-width: 0px;
+}

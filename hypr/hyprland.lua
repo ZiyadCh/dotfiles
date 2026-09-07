@@ -25,3 +25,9 @@ hl.config({
 		follow_focus = true,
 	},
 })
+
+hl.gesture({
+	fingers = 3,
+	direction = "horizontal",
+	action = "workspace",
+})

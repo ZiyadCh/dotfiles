@@ -9,7 +9,7 @@ local mod = "SUPER"
 ------------------------------------------------------------
 
 hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("kitty"))
-hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd("$HOME/.config/rofi/launchers/type-3/launcher.sh"))
+hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mod .. " + BACKSPACE", hl.dsp.exec_cmd("wlogout -b 4"))
 
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("kitty yazi"))
