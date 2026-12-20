@@ -1,67 +1,122 @@
-@import './colors/catppuccin.css';
+@import './colors/aura-dark.css';
 
 * {
+  font-family: "Hurmit NerdFont";
   padding: 0;
 }
 
 window#waybar {
-  font-family: "hurmit nerd font ";
+  font-family: "Hurmit NerdFont";
   font-weight: bold;
   background-color: @bg0;
   color: @fg0;
-  font-size: 18px;
+  font-size: 16px;
   padding: 0;
   margin: 0;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6),
               0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
-#clock {
+button {
   border: none;
-  /* Subtle white/light glow for the clock */
-  text-shadow: 0 0 4px rgba(255, 255, 255, 0.6), 0 0 8px rgba(255, 255, 255, 0.3);
+  border-radius: 0;
+  box-shadow: none;
+  background-image: none;
+  margin: 0;
+}
+
+/* CENTER MODULES */
+#custom-center-start {
+  font-size: 24px;
+  color: @bg3;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+#custom-distro {
+  font-size: 24px;
+  color: #000000;
+  background: @bg7;
+  padding: 0 10px;
+}
+
+#custom-center-icon-arrow {
+  font-size: 24px;
+  color: @bg7;
+  background: @bg2;
+  padding: 0;
+  margin: 0;
+}
+
+#clock.time {
+  color: @fg1;
+  background: @bg3;
+  padding: 0 10px;
+}
+
+#custom-center-time-arrow {
+  font-size: 24px;
+  color: @bg7;
+  background: @bg3;
+  padding: 0;
+  margin: 0;
+}
+
+#clock.date {
+  color: @fg2;
+  background: @bg2;
+  padding: 0 10px;
+}
+
+#custom-center-end {
+  font-size: 24px;
+  color: @bg2;
+  background: transparent;
+  padding: 0;
+  margin: 0;
 }
 
 #custom-icon {
   font-size: 25px;
   padding-left: 5px;
-  color: @fg8;
-  background: @bg4;
-  /* Enhanced glow matching the icon color variable */
-  text-shadow: 0 0 5px @fg8, 0 0 10px rgba(0, 0, 0, 0.5);
+  color: @bg7;
+  background: @bg0s;
 }
 
 #custom-icon-arrow {
-  font-size: 30px;
-  color: @bg4;
-  background: @bg2;
+  font-size: 24px;
+  color: @bg0s;
+  background: @bg1;
   padding: 0;
   margin: 0;
 }
 
 #workspaces {
-  background: @bg2;
+  background: @bg1;
 }
 
 #custom-workspaces-arrow {
-  font-size: 30px;
-  color: @bg2;
-  background-color: @bg0;
+  font-size: 24px;
+  color: @bg1;
+  background-color: transparent;
   padding: 0;
   margin: 0;
 }
 
 #workspaces button {
-  color: @fg7;
+  color: @bg5;
   transition: all 0.25s ease;
-  font-size: 25px;
+  font-size: 24px;
   margin-left: 5px;
 }
 
+#workspaces button:not(.empty):not(.active) {
+  color: @bg6;
+}
+
 #workspaces button.active {
-  color: @fg8;
-  /* Active workspace stands out with a distinct color glow */
-  text-shadow: 0 0 6px @fg8, 0 0 12px rgba(255, 255, 255, 0.2);
+  color: @bg7;
 }
 
 /* RIGHT MODULES */
@@ -69,7 +124,6 @@ window#waybar {
   background: @bg3;
   color: @fg1;
   padding: 0 10px;
-  text-shadow: 0 0 5px @fg1;
 }
 
 #network {
@@ -80,40 +134,33 @@ window#waybar {
   transition: all 0.3s ease;
   padding-left: 10px;
   padding-right: 10px;
-  text-shadow: 0 0 5px @fg4;
 }
 
 #network:hover {
-  /* Intensified glow on hover */
-  text-shadow: 0 0 8px @fg4, 0 0 15px @fg4;
 }
 
 #battery {
   background: @bg6;
-  color: @fg5;
+  color:#c0fff5;
   padding: 0 10px;
-  text-shadow: 0 0 5px @fg5;
 }
 
 #cpu {
   background: @bg2;
   color: @fg2;
   padding: 0 10px;
-  text-shadow: 0 0 5px @fg2;
 }
 
 #memory {
   background: @bg1;
   color: @fg1;
   padding: 0 10px;
-  text-shadow: 0 0 5px @fg1;
 }
 
 #backlight {
   background: @bg4;
   color: @fg3;
   padding: 0 10px;
-  text-shadow: 0 0 5px @fg3;
 }
 
 #custom-power {
@@ -121,17 +168,14 @@ window#waybar {
   color: @fg6;
   padding: 0 10px;
   transition: all 0.3s ease;
-  text-shadow: 0 0 5px @fg6;
 }
 
 #custom-power:hover {
-  /* High intensity warning glow for the power menu */
-  text-shadow: 0 0 10px @fg6, 0 0 20px @fg6;
 }
 
 /* SEPARATORS */
 #custom-memory-arrow {
-  font-size: 30px;
+  font-size: 24px;
   color: @bg1;
   background-color: transparent;
   padding: 0;
@@ -140,7 +184,7 @@ window#waybar {
 }
 
 #custom-audio-arrow {
-  font-size: 30px;
+  font-size: 24px;
   color: @bg3;
   background: @bg1;
   padding: 0;
@@ -149,7 +193,7 @@ window#waybar {
 }
 
 #custom-backlight-arrow {
-  font-size: 30px;
+  font-size: 24px;
   color: @bg4;
   background: @bg3;
   padding: 0;
@@ -158,7 +202,7 @@ window#waybar {
 }
 
 #custom-network-arrow {
-  font-size: 30px;
+  font-size: 24px;
   color: @bg5;
   background: @bg4;
   padding: 0;
@@ -167,7 +211,7 @@ window#waybar {
 }
 
 #custom-battery-arrow {
-  font-size: 30px;
+  font-size: 24px;
   color: @bg6;
   background: @bg5;
   padding: 0;
@@ -176,7 +220,7 @@ window#waybar {
 }
 
 #custom-power-arrow {
-  font-size: 30px;
+  font-size: 24px;
   color: @bg7;
   background: @bg6;
   padding: 0;
@@ -191,15 +235,13 @@ window#waybar {
 
 #taskbar button {
   padding-left: 10px;
-  color: #000;
-  /* Subtle dark aura glow for the taskbar labels */
-  text-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  color: @bg0s;
 }
 
 #custom-taskbar-arrow {
-  font-size: 30px;
-  color: @bg1;      
-  background: @bg0;
+  font-size: 24px;
+  color: @bg1;
+  background: transparent;
   padding: 0;
   margin: 0;
 }

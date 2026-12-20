@@ -1,0 +1,28 @@
+/* Tokyo Night (night) palette — matches ~/.config/waybar/themes/tokyonight-night.css
+   mapped onto the .bak @bg0..@bg7 / @fg0..@fg6 variable names. */
+
+/* Translucent bar background (alpha 0 keeps the bar transparent) */
+@define-color bg0 rgba(12, 14, 20, 0);
+/* Solid crust, for arrow glyphs / dark-on-accent text */
+@define-color bg0s #0c0e14;
+
+/* Gradient steps (crust -> mantle -> base -> surface -> overlay -> accent) */
+@define-color bg1 #16161e;  /* mantle */
+@define-color bg2 #1a1b26;  /* base */
+@define-color bg3 #292e42;  /* surface0 */
+@define-color bg4 #3b4261;  /* surface1 */
+@define-color bg5 #545c7e;  /* surface2 */
+@define-color bg6 #737aa2;  /* overlay2 */
+@define-color bg7 #bb9af7;  /* lavender (accent) */
+
+/* Foregrounds */
+@define-color fg0 #c0caf5;  /* text */
+@define-color fg1 #a9b1d6;  /* subtext1 */
+@define-color fg2 #9aa5ce;  /* subtext0 */
+@define-color fg3 #c0caf5;  /* text */
+@define-color fg4 #c0caf5;  /* text */
+@define-color fg5 #c0caf5;  /* text */
+@define-color fg6 #0c0e14;  /* crust: dark text on accent */
+
+@define-color fg7 #565f89;  /* overlay1 (inactive) */
+@define-color fg8 #bb9af7;  /* lavender (active) */

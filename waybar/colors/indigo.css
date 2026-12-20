@@ -1,0 +1,28 @@
+/* Indigo / violet palette — built from #4B0082, #6A0AD4, #190A45, #F8F8FF
+   (pink omitted), mapped onto the .bak @bg0..@bg7 / @fg0..@fg6 names. */
+
+/* Translucent bar background (alpha 0 keeps the bar transparent) */
+@define-color bg0 rgba(25, 10, 69, 0);
+/* Solid crust, for arrow glyphs / dark-on-accent text */
+@define-color bg0s #190a45;
+
+/* Gradient steps (crust -> deep indigo -> indigo -> violet accent) */
+@define-color bg1 #190a45;  /* deep navy */
+@define-color bg2 #2a0759;
+@define-color bg3 #3a036e;
+@define-color bg4 #4b0082;  /* indigo */
+@define-color bg5 #55039d;
+@define-color bg6 #6007b9;
+@define-color bg7 #6a0ad4;  /* violet (accent) */
+
+/* Foregrounds */
+@define-color fg0 #f8f8ff;  /* ghost white */
+@define-color fg1 #f8f8ff;
+@define-color fg2 #f8f8ff;
+@define-color fg3 #f8f8ff;
+@define-color fg4 #f8f8ff;
+@define-color fg5 #f8f8ff;
+@define-color fg6 #190a45;  /* dark text on accent */
+
+@define-color fg7 #4b0082;  /* inactive */
+@define-color fg8 #6a0ad4;  /* active */

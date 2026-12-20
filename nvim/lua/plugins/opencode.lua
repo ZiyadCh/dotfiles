@@ -1,14 +1,19 @@
 return {
   {
     "nickjvandyke/opencode.nvim",
-    version = "*",
+    -- The `main` branch supports OpenCode v2 (uses /api/* endpoints).
+    -- The released v1.x tag only talks to the old /tui/* endpoints.
+    branch = "main",
     dependencies = {
       -- LazyVim already ships snacks.nvim; list it to guarantee load order
       { "folke/snacks.nvim", opts = { input = {}, picker = {}, terminal = {} } },
     },
     config = function()
       ---@type opencode.Opts
-      vim.g.opencode_opts = {}
+      vim.g.opencode_opts = {
+        -- The plugin reads ~/.local/state/opencode/service.json itself, so it
+        -- picks up the running service URL + password even when the port changes.
+      }
 
       -- Auto-reload buffers edited by OpenCode
       vim.o.autoread = true
@@ -18,8 +23,6 @@ return {
       vim.keymap.set({ "n", "x" }, "<C-x>", function() require("opencode").select() end, { desc = "Select OpenCode" })
       vim.keymap.set({ "n", "x" }, "go", function() return require("opencode").operator("@this ") end, { desc = "Append range to OpenCode", expr = true })
       vim.keymap.set({ "n" }, "goo", function() return require("opencode").operator("@this ") .. "_" end, { desc = "Append line to OpenCode", expr = true })
-      vim.keymap.set({ "n" }, "<S-C-u>", function() require("opencode").command("session.half.page.up") end, { desc = "Scroll OpenCode up" })
-      vim.keymap.set({ "n" }, "<S-C-d>", function() require("opencode").command("session.half.page.down") end, { desc = "Scroll OpenCode down" })
     end,
   },
 }

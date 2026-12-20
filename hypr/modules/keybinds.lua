@@ -10,7 +10,7 @@ local mod = "SUPER"
 
 hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind(mod .. " + BACKSPACE", hl.dsp.exec_cmd("wlogout -b 4"))
+hl.bind(mod .. " + BACKSPACE", hl.dsp.exec_cmd("wlogout -b 2 "))
 
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("kitty yazi"))
 hl.bind(mod .. " + T", hl.dsp.exec_cmd("kitty btop"))
@@ -152,6 +152,7 @@ hl.bind(mod .. " + C", hl.dsp.exec_cmd("$HOME/.local/bin/webapps-rofi"))
 hl.bind(mod .. " + P", hl.dsp.exec_cmd("$HOME/.local/bin/chwall.sh"))
 hl.bind(mod .. " + O", hl.dsp.exec_cmd("$HOME/.local/bin/theme.sh"))
 hl.bind(mod .. " + N", hl.dsp.exec_cmd("gammastep -O 5000"))
+hl.bind(mod .. " + X", hl.dsp.exec_cmd("$HOME/.local/bin/toggle-transparency.sh"))
 
 ------------------------------------------------------------
 -- SCREENSHOTS
@@ -159,5 +160,13 @@ hl.bind(mod .. " + N", hl.dsp.exec_cmd("gammastep -O 5000"))
 
 local screenshot_dir = "$HOME/Pictures/Screenshots"
 
-hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd('grim -g "$(slurp)" - | tee ' .. screenshot_dir .. '/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'))
-hl.bind(mod .. " + S", hl.dsp.exec_cmd('grim - | tee ' .. screenshot_dir .. '/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'))
+hl.bind(
+	mod .. " + SHIFT + S",
+	hl.dsp.exec_cmd(
+		'grim -g "$(slurp)" - | tee ' .. screenshot_dir .. "/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy"
+	)
+)
+hl.bind(
+	mod .. " + S",
+	hl.dsp.exec_cmd("grim - | tee " .. screenshot_dir .. "/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy")
+)

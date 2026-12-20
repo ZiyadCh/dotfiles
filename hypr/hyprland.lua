@@ -13,6 +13,8 @@ hl.config({
 		layout = "scrolling",
 	},
 	input = {
+		kb_layout = "us,fr",
+		kb_options = "grp:alt_shift_toggle",
 		touchpad = {
 			natural_scroll = true,
 			disable_while_typing = true,
@@ -31,3 +33,5 @@ hl.gesture({
 	direction = "horizontal",
 	action = "workspace",
 })
+
+hl.window_rule({ name = "screensaver", match = { class = "asciivault" }, fullscreen = true })

@@ -1,0 +1,19 @@
+@define-color bg0 rgba(21, 20, 27, 0);     /* deepest background - aura black (transparent for the bar) */
+@define-color bg0s #15141b;     /* solid aura black - icon / dark-on-accent */
+@define-color bg1 #1b1b22;     /* dark void - aura secondary bg */
+@define-color bg2 #21202a;     /* deep black-purple */
+@define-color bg3 #29263c;     /* dark mauve - aura selection */
+@define-color bg4 #3d375e;     /* mid dark purple */
+@define-color bg5 #6a54a6;     /* medium purple */
+@define-color bg6 #7f61c7;     /* bright purple */
+@define-color bg7 #a277ff;     /* aura primary violet (power) */
+
+@define-color fg0 #edecee;     /* primary text - aura white */
+@define-color fg1 #dcd3f2;     /* muted lavender-white */
+@define-color fg2 #ccc0f0;     /* light lavender */
+@define-color fg3 #bdb2ea;     /* soft lavender-purple */
+@define-color fg4 #cfc9f5;     /* pale periwinkle */
+@define-color fg5 #e0e0f8;     /* icy lavender-white */
+@define-color fg6 #f8f6fc;     /* brightest white */
+@define-color fg7 #5d5670;     /* inactive muted gray-purple */
+@define-color fg8 #f694ff;     /* active/accent aura pink */

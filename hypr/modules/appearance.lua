@@ -2,18 +2,30 @@ hl.config({
 
 	-- borders
 	general = {
-		border_size = 6,
+		border_size = 5,
 		gaps_in = 10,
-		gaps_out = 15,
+		gaps_out = 10,
 		col = {
 			active_border = {
+				-- colors = {
+				-- 	"rgba(000000ff)", -- bright center
+				-- 	"rgba(4d7fffff)", -- blue
+				-- 	"rgba(aa78ffff)", -- violet
+				-- 	"rgba(ffffffff)", -- bright center
+				-- },
+				-- colors = {
+				-- 	"rgba(63cfffff)", -- cyan
+				-- 	"rgba(4d7fffff)", -- blue
+				-- 	"rgba(aa78ffff)", -- violet
+				-- 	"rgba(ff4abaff)", -- pink
+				-- 	"rgba(ffb347ff)", -- warm highlight
+				-- 	"rgba(ffffffff)", -- bright center
+				-- },
+				--
 				colors = {
-					"rgba(63cfffff)", -- cyan
-					"rgba(4d7fffff)", -- blue
 					"rgba(aa78ffff)", -- violet
-					-- "rgba(ff4abaff)", -- pink
-					-- "rgba(ffb347ff)", -- warm highlight
-					-- "rgba(ffffffff)", -- bright center
+					"rgba(4d7fffff)", -- blue
+					"rgba(8d7fffff)", -- blue
 				},
 				angle = 45,
 			},
@@ -21,33 +33,32 @@ hl.config({
 	},
 	decoration = {
 		rounding = 0,
-
 		-- inner glow
 		glow = {
-			enabled = 1,
-			range = 90,
-			color = 0xff442255,
+			enabled = 0,
+			range = 60,
+			color = 0xff110033,
 			-- render_power = 2,
 		},
 
 		-- opacity & blur
-		active_opacity = 0.90,
-		inactive_opacity = 0.65,
+		active_opacity = 0.85,
+		inactive_opacity = 0.75,
 
 		blur = {
 			enabled = true,
-			size = 2,
-			passes = 4,
-			noise = 0.1,
+			size = 1,
+			passes = 3,
+			noise = 0,
 			vibrancy = 1,
-			contrast = 2,
+			contrast = 1.3,
 		},
 
 		shadow = {
 			enabled = true,
-			range = 10,
-			render_power = 9,
-			color = 0xff332244,
+			range = 40,
+			render_power = 4,
+			color = 0xff000000,
 		},
 	},
 })
@@ -58,18 +69,14 @@ hl.window_rule({
 		class = "helium",
 	},
 
-	opacity = "0.90 override 0.95 override ",
-})
-hl.layer_rule({
-	match = { namespace = "waybar" },
-	blur = true,
-})
-
-hl.layer_rule({
-	match = { namespace = "rofi" },
-	blur = false,
+	opacity = "0.95 override 0.95 override ",
 })
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("hyprctl setcursor Qogir-light 64")
+	hl.exec_cmd("hyprctl setcursor kris-cursor-linux 42")
 end)
+
+hl.layer_rule({
+	match = { namespace = "logout_dialog" },
+	blur = true,
+})

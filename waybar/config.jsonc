@@ -1,7 +1,7 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 30,
+  "height": 38,
   "spacing": 0,
   "exclusive": true,
   "gtk-layer-shell": true,
@@ -16,7 +16,13 @@
     // "custom/taskbar-arrow"
   ],
   "modules-center": [
-    "clock"
+    "custom/center-start",
+    "clock#time",
+    "custom/center-time-arrow",
+    "custom/distro",
+    "custom/center-icon-arrow",
+    "clock#date",
+    "custom/center-end"
   ],
   "modules-right": [
     "custom/memory-arrow",
@@ -33,62 +39,91 @@
     "custom/power"
   ],
   "custom/taskbar-arrow": {
-    "format": "",
+    "format": "",
     "tooltip": false
   },
   "custom/icon-arrow": {
-    "format": "",
+    "format": "",
     "tooltip": false
   },
   "custom/workspaces-arrow": {
-    "format": "",
+    "format": "",
     "tooltip": false
   },
   "custom/memory-arrow": {
-    "format": "",
+    "format": "",
     "tooltip": false
   },
   "custom/audio-arrow": {
-    "format": "",
+    "format": "",
     "tooltip": false
   },
   "custom/backlight-arrow": {
-    "format": "",
+    "format": "",
     "tooltip": false
   },
   "custom/network-arrow": {
-    "format": "",
+    "format": "",
     "tooltip": false
   },
   "custom/battery-arrow": {
-    "format": "",
+    "format": "",
     "tooltip": false
   },
   "custom/power-arrow": {
-    "format": "",
+    "format": "",
     "tooltip": false
   },
   "custom/icon": {
-    "format": "  ",
+    "format": "  ",
     "tooltip": false,
     "on-click": "rofi -show drun -theme ~/.config/rofi/theme.rasi"
   },
+  "custom/center-start": {
+    "format": "\ue0b2",
+    "tooltip": false
+  },
+  "custom/distro": {
+    "format": "☯︎",
+    "tooltip": false
+  },
+  "custom/center-icon-arrow": {
+    "format": "\ue0b0",
+    "tooltip": false
+  },
+  "custom/center-time-arrow": {
+    "format": "\ue0b2",
+    "tooltip": false
+  },
+  "custom/center-end": {
+    "format": "\ue0b0",
+    "tooltip": false
+  },
   "hyprland/workspaces": {
-    "on-click": "activate",
+    "on-click": "focus",
     "format": "{icon}",
     "persistent-workspaces": {
-      "*": 9
+      "*": 7
     },
     "format-icons": {
-      "1": "一",
-      "2": "二",
-      "3": "三",
-      "4": "四",
-      "5": "五",
-      "6": "六",
-      "7": "七",
-      "8": "八",
-      "9": "九"
+      "1": "󰲡 ",
+      "2": "󰲣 ",
+      "3": "󰲥 ",
+      "4": "󰲧 ",
+      "5": "󰲩 ",
+      "6": "󰲫 ",
+      "7": "󰲭 ",
+      "8": "󰲯 ",
+      "9": "󰲱 ",
+      "active:1": "󰲠 ",
+      "active:2": "󰲢 ",
+      "active:3": "󰲤 ",
+      "active:4": "󰲦 ",
+      "active:5": "󰲨 ",
+      "active:6": "󰲪 ",
+      "active:7": "󰲬 ",
+      "active:8": "󰲮 ",
+      "active:9": "󰲰 "
     }
   },
   "ignore-hidden": false,
@@ -98,23 +133,30 @@
     "icon-size": 18,
     "spacing": 10
   },
-  "clock": {
-    "interval": 1,
-    "format": " {:%H:%M:%S}",
-    "format-alt": " {:%d/%m/%Y}",
-    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+  "clock#time": {
+    "format": "󱦟 {:%H:%M}",
+    "min-length": 8,
+    "max-length": 8,
+    "tooltip-format": "Standard Time: <span text_transform='lowercase'>{:%I:%M %p}</span>"
+  },
+  "clock#date": {
+    "format": "󰸗 {:%m/%d}",
+    "min-length": 8,
+    "max-length": 8,
+    "actions": {
+      "on-click": "mode"
+    },
     "calendar": {
-      "mode": "year",
+      "mode": "month",
       "mode-mon-col": 3,
-      "on-scroll": 1,
       "format": {
-        "months": "<span color='#cdd6f4'><b>{}</b></span>",
-        "days": "<span color='#bac2de'>{}</span>",
-        "weeks": "<span color='#89b4fa'><b>W{}</b></span>",
-        "weekdays": "<span color='#f9e2af'>{}</span>",
-        "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+        "months": "<span alpha='100%'>{}</span>",
+        "days": "<span alpha='85%'>{}</span>",
+        "weekdays": "<span alpha='60%'><i>{}</i></span>",
+        "today": "<span alpha='100%'><u>{}</u></span>"
       }
-    }
+    },
+    "tooltip-format": "{calendar}"
   },
   "cpu": {
     "format": " {usage}%",
@@ -123,19 +165,19 @@
     "interval": 1
   },
   "memory": {
-    "format": "  {used:0.1f}GB "
+    "format": " {used:0.1f}GB "
   },
   "pulseaudio": {
     "format": " {icon} {volume}% ",
-    "format-muted": "  muted ",
+    "format-muted": " 󰝟 muted ",
     "format-icons": {
       "default": [
-        "",
-        "",
-        ""
+        "󰕿",
+        "󰖀",
+        "󰕾"
       ],
-      "headset": "",
-      "headphone": ""
+      "headset": "󰋋",
+      "headphone": "󰋋"
     },
     "on-click": "pavucontrol"
   },
@@ -147,7 +189,7 @@
     "format-wifi": " 󰖩 ",
     "format-ethernet": " 󰈀 ETH ",
     "format-disconnected": " 󰖪 OFF ",
-    "on-click": "kitty nmtui",
+    "on-click": "kitty wlctl",
     "tooltip-format": "{essid}"
   },
   "battery": {
@@ -156,11 +198,12 @@
     "format-plugged": " 󰂄 {capacity}% ",
     "format-icons": [
       "󰁺",
-      "󰁻",
       "󰁼",
       "󰁽",
-      "󰁿"
-    ]
+      "󰁿",
+      "󰁹"
+    ],
+    "poll-interval": 5000
   },
   "wlr/taskbar": {
     "format": "{icon}",
@@ -173,6 +216,6 @@
   "custom/power": {
     "format": " ⏻ ",
     "tooltip": false,
-    "on-click": "wlogout -b 4 &"
+    "on-click": "wlogout -b 2 &"
   }
 }

@@ -43,11 +43,14 @@ return {
     config = function(plugin)
       --vim.cmd.colorscheme("onedark_dark")
       --vim.cmd.colorscheme("tokyonight-night")
-      vim.cmd.colorscheme("catppuccin")
     end,
   },
 
-  { "catppuccin/nvim", name = "catppuccin", priority = 1000 },
+  {
+    "catppuccin/nvim",
+    name = "catppuccin",
+    priority = 1000,
+  },
   {
     "rebelot/kanagawa.nvim",
     lazy = false, -- Load this plugin during startup
@@ -62,5 +65,20 @@ return {
       dimInactive = false,
       theme = "wave", -- Load "wave" theme by default. Options: "wave", "dragon", "lotus"
     },
+  },
+  {
+    "sharpchen/Eva-Theme.nvim",
+    lazy = false,
+    priority = 1000,
+  },
+  {
+    "tiagovla/tokyodark.nvim",
+    opts = {
+      -- custom options here
+    },
+    config = function(_, opts)
+      require("tokyodark").setup(opts) -- calling setup is optional
+      vim.cmd([[colorscheme catppuccin]])
+    end,
   },
 }

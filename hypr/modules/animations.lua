@@ -59,8 +59,8 @@ hl.animation({
 
 hl.animation({
 	leaf = "borderangle",
-	enabled = true,
-	speed = 40,
+	enabled = false,
+	speed = 90,
 	bezier = "linear",
 	style = "loop",
 })
